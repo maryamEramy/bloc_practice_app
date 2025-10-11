@@ -37,6 +37,24 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+    flavorDimensions.add("app")
+
+    productFlavors{
+        creat("production"){
+            dimension = "app"
+            resValue("string" , "app_name" , "Shoppi")
+        }
+        creat("staging"){
+            dimension = "app"
+            resValue("string" , "app_name" , "[Staging]Shoppi")
+        }
+        create("dev"){
+            applicationIdSuffix = ".dev"
+            dimension = "app"
+            resValue("string" , "app_name" , "[DEV]Shoppi")
+        }
+    }
+
 }
 
 flutter {
