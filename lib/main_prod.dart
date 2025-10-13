@@ -1,5 +1,8 @@
 import 'package:bloc_practice_app/core/app_flavor/flavor_config.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:injectable/injectable.dart';
 
+import 'core/di/injection.dart';
 import 'main.dart';
 
 void main() async {
@@ -11,5 +14,8 @@ void main() async {
       appName: 'Shopping',
     ),
   );
+
+  WidgetsFlutterBinding.ensureInitialized();
+  configureDependencies(Environment.prod);
   intializeApp();
 }
